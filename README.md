@@ -13,7 +13,16 @@ Head-tracked spatial audio on Linux for the Audeze Maxwell 2.
 ## Install
 
 Needs Rust (cargo), the PipeWire development files (`libpipewire-0.3-dev` /
-`pipewire-devel`, plus clang for the bindings), curl and unzip.
+`pipewire-devel`, plus clang for the bindings), PipeWire's `sofa` filter plugin,
+curl and unzip. Debian ships the plugin separately since PipeWire 1.6.11:
+
+    sudo apt install libspa-0.2-modules-extra
+
+If the sink disappears after an upgrade, check that this plugin is still there:
+without it PipeWire logs `can't load plugin type 'sofa'` and leaves the sink out
+(`journalctl --user -u pipewire -b`). Restart PipeWire after installing it.
+
+Then run:
 
     ./install.sh
 

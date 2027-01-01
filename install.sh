@@ -44,6 +44,12 @@ for tool in cargo curl unzip pkg-config; do
     command -v "$tool" >/dev/null || die "$tool is needed"
 done
 pkg-config --exists libpipewire-0.3 || die "the PipeWire development files are needed (libpipewire-0.3-dev / pipewire-devel)"
+# Without this plugin PipeWire silently leaves the sink out. Debian has it in a
+# separate, merely suggested package since 1.6.11.
+sofa_plugin="$(pkg-config --variable=plugindir libspa-0.2)/filter-graph/libspa-filter-graph-plugin-sofa.so"
+[ -e "$sofa_plugin" ] || die "PipeWire's sofa filter plugin is needed, $sofa_plugin is missing.
+On Debian: sudo apt install libspa-0.2-modules-extra
+Then: systemctl --user restart pipewire, and run $0 again"
 
 step "Building"
 cargo build --release --locked
